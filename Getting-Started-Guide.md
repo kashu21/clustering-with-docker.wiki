@@ -220,6 +220,47 @@ The new nodejs image is built from Dockerfile with new specified layers with the
 > docker push registry-url/user-id/clustering-with-docker:mongo
 
 
+**Deploying web-service stack to the Docker swarm**
+
+`The 'web-service' stack defined in the Compose file is deployed and managed on a docker swarm by using following commands.`
+
+> docker stack deploy --with-registry-auth -c docker-compose.yml webservice
+
+The above command pulls the images to be used as per Compose file in creating the application from the GitLab's registry as indicated with "--with-registry-auth" and deploy the webservice over the docker swarm nodes with the specified configuration like ports and the number of replicas.
+
+> docker stack services webservice
+
+This command shows the list of services running along with their replicas.
+
+> docker stack ps webservice
+
+The "docker stack ps webservice" command shows the list of tasks running of each swarm node.
+
+> docker stack rm webservice
+
+This brings the stack down, stop all services and removes the default overlay network created while bringing up the stack.
+
+`Load balancing`
+Swarm mode has an embedded DNS component that automatically assigns a DNS entry to each service in the swarm. The manager uses internal load balancing to distribute requests among services within the cluster based on the DNS name of the service. The swarm load balancer will use DNS round-robin by default to expose the service on the nodes.
+
+After reloading the web request each time, it can be found the incoming service requests are routed to different container services and thereby, distributing the requests among services within the cluster.
+
+
+`References`
+
+* https://docs.docker.com/install/
+
+* https://docs.docker.com/compose/
+
+* https://docs.docker.com/engine/reference/builder/#buildkit
+
+* https://docs.docker.com/engine/swarm/stack-deploy/
+
+
+
+
+
+
 
 
 
