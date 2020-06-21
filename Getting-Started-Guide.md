@@ -139,6 +139,10 @@ The “--advertise-addr” flag configures the manager node to publish its addre
 
 > $ docker node rm node-id  (manager removing a worker node)
 
+### **Docker compose file and Dockerfile**
+
+**Docker compose file**
+
 
 
 
