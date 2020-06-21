@@ -148,6 +148,89 @@ Docker compose file uses either .yml or .yaml extension.The Compose file is used
 `A snippet of Docker compose file used for this project`
 
 
+`Versioning:`
+Version 3.x is the latest and recommended version for the compose file,
+designed to be cross-compatible between Compose and Docker's Swarm mode. It is
+specified at the root of the YAML.
+
+`image:`
+image tell the compose file what the application has as constituent services
+and which images to be pulled. Here, Docker images related to Nginx, nodejs, and mongo are pulled from the GitLab container registry and containers are started running from them.
+
+
+`ports:`
+ports are used to specify container port or both container and host ports
+(HOST: CONTAINER) to be exposed.
+
+
+`deploy:`
+It is used to specify the configuration related to the deployment and running of services. Though it is ignored by "docker-compose up", it takes effect when deploying to a swarm with "docker stack deploy".
+
+
+`replicas:`
+The services are by default in replicated mode. 'replicas' are to specify the number of containers that should be running at any given time. In this application, three replicas of each service are created across the swarm cluster.
+
+
+**Dockerfile**
+
+Dockerfile is a text document that contains all the commands to be executed to create an automated image build. Docker reads the instructions from Dockerfile and builds images automatically depending on it.
+
+`FROM:`
+A valid Dockerfile must start with a "FROM" instruction. The "FROM" instruction initiates a new build stage and sets the Base Image for subsequent instructions in it.
+
+
+`CMD:`
+The main purpose of a "CMD" is to provide defaults for an executing container.
+It sets the command to be executed when running the image. In this Dockerfile,
+
+
+`WORKDIR:`
+This instruction sets the working directory for any commands like RUN, CMD, COPY that may follow it in the Dockerfile.
+
+
+`COPY:`
+The "COPY" instruction copies new files or directories from the host source and adds them to the filesystem of the container at the destination path. Here, the COPY instruction copies files from the current source directory from the host to the working directory /home/node in the container.
+
+
+`RUN:`
+"RUN" instruction is used to execute commands in a new layer on the top of the current image and commit the results. The resulting image is used for the next step in Dockerfile. Here, with 'RUN npm install', all the dependencies defined in the package.json file will be installed and creates a new layer on the top of the existing alpine node image.
+
+
+`build:`
+The docker build command builds an image from a Dockerfile and its build context. The context is a set of files at a specified location PATH on the local filesystem or URL. The build is run by the Docker daemon, not by the CLI. The first thing a build process does is to send the entire context to the Docker daemon.
+
+
+As the GitLab's container registry is used here for storing images, it has to be logged on by using GitLab's username and password.
+> docker login registry-URL
+
+Then, the images are specified with the repository along with a tag at which the new image will be pushed.
+
+> docker build -t registry-url/user-id/clustering-with-docker:nodejs .
+
+> docker push registry-url/user-id/clustering-with-docker:nodejs
+
+The new nodejs image is built from Dockerfile with new specified layers with the project's registry tag and pushed to the GitLab registry by using the "docker push" command so that it can be pulled later on for the deployment. The Nginx and mongo container images are pulled from the docker hub and similarly pushed to GitLab's registry after appropriate tagging as below.
+
+> docker tag nginx registry-url/user-id/clustering-mit-docker:nginx
+
+> docker tag mongo registry-url/user-id/clustering-mit-docker:mongo
+
+> docker push registry-url/user-id/clustering-with-docker:nginx
+
+> docker push registry-url/user-id/clustering-with-docker:mongo
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
