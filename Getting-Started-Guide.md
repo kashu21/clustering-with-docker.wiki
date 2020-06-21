@@ -143,6 +143,14 @@ The “--advertise-addr” flag configures the manager node to publish its addre
 
 **Docker compose file**
 
+Docker compose file uses either .yml or .yaml extension.The Compose file is used for defining services, networks, and volumes for a Docker application.
+
+`A snippet of Docker compose file used for this project`
+
+
+
+
+
 
 
 
