@@ -1,0 +1,1 @@
+[Getting Started Guide](https://github.com/kashu21/clustering-with-docker/wiki/Getting-Started-Guide)
