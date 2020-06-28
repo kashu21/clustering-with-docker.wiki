@@ -116,8 +116,7 @@ Swarm initialized: current node (ljzebxs4pqufumo7i417t4fg3) is now a manager.
 
 `To add a worker to this swarm, run the following command:`
 
- > $docker swarm join --token SWMTKN-1-0h7mj6yt0jhxxhd35vldz28uceixca0o0m54dcd9pnzz3y6vtl- 
-    377krhkekcxvwccgyv18x7x3a 192.xxx.xxx.xxx:2377    
+ > $docker swarm join --token "SWMTKN-......................................18x7x3a" 192.xxx.xxx.xxx:2377    
 
 
 The “--advertise-addr” flag configures the manager node to publish its address as 192.xxx.xxx.xxx. The other nodes in the swarm must be able to access the manager at the IP address. 
@@ -126,7 +125,7 @@ The “--advertise-addr” flag configures the manager node to publish its addre
 
 `Follow the below instructions and run the command on a Docker host to create a worker node.`
 
-> $ docker swarm join --token SWMTKN-1-0h7mj6yt0jhxxhd35vldz28uceixca0o0m54dcd9pnzz3y6vtl-377krhkekcxvwccgyv18x7x3a 192.xxx.xxx.xxx:2377    
+> $ docker swarm join --token "SWMTKN-......................................18x7x3a" 192.xxx.xxx.xxx:2377    
 
 
 
